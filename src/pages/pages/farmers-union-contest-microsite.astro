@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Contest microsite Singapore: Farmers Union receipt upload contest | Elitez FMCG"
+  description="How Elitez built Farmers Union's contest microsite in Singapore: survey, receipt upload, entry checks and a fair draw, run start to finish."
+  canonical="https://fmcg.elitez.asia/pages/farmers-union-contest-microsite"
+>
+<meta slot="head" name="robots" content="noindex, nofollow">
+<style>
+  .pp { --pad-x: 48px; }
+  .pp-header { padding-top: var(--nav-h); background: var(--black); }
+  .pp-header-inner { max-width: 900px; margin: 0 auto; padding: 64px var(--pad-x) 48px; }
+  .pp-breadcrumb { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 18px; }
+  .pp-breadcrumb a { color: var(--orange); text-decoration: none; }
+  .pp-header-inner h1 { font-family: 'Bebas Neue', cursive; font-size: clamp(36px, 5vw, 60px); letter-spacing: 2px; color: var(--white); line-height: 1; }
+
+  .pp-body { max-width: 900px; margin: 0 auto; padding: 56px var(--pad-x) 88px; }
+  .pp-body h2 { font-family: 'Bebas Neue', cursive; font-size: clamp(26px, 3vw, 34px); letter-spacing: 1.5px; color: var(--black); margin: 44px 0 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .pp-body p { font-size: 16.5px; line-height: 1.75; color: #444; margin-bottom: 14px; }
+  .pp-body ul, .pp-body ol { margin: 0 0 16px; padding-left: 24px; }
+  .pp-body li { font-size: 16px; line-height: 1.7; color: #444; margin-bottom: 8px; padding-left: 4px; }
+  .pp-body a { color: var(--orange); font-weight: 600; text-decoration: none; }
+  .pp-body a:hover { text-decoration: underline; }
+  .pp-body strong { color: var(--black); }
+  .pp-body img { display: block; width: 100%; height: auto; border-radius: 4px; margin: 0 0 24px; }
+  @media (max-width: 640px) {
+    .pp { --pad-x: 22px; }
+  }
+</style>
+
+<div class="pp">
+  <header class="pp-header">
+    <div class="pp-header-inner">
+      <div class="pp-breadcrumb"><a href="/">Home</a> / Contest microsite</div>
+      <h1>A contest microsite in Singapore: how we ran Farmers Union's receipt upload contest</h1>
+    </div>
+  </header>
+
+  <article class="pp-body">
+    <!-- Photo: screenshot of https://proteinpowerrover.farmersunion.international/ (closing page) not yet in the repo.
+         Add as /assets/farmers-union-closing-page.webp (not supplied), alt: "Closing page of the Farmers Union Protein Power Rover microsite after the contest ended" -->
+
+    <p>When Farmers Union took its High Protein yoghurt on the road in September 2026, the brand wanted more than free tastings. It wanted every sample to lead somewhere: a short survey, a purchase at FairPrice, and a reason to come back. So we built and ran a contest microsite in Singapore for the Protein Power Rover, a 10-stop sampling roadshow, on the brand's own web address. This is how it worked, and what we would tell any brand planning the same.</p>
+
+    <h2>The brief: make a roadshow keep working after it moves on</h2>
+    <p>A sampling roadshow is busy for a few hours at each stop, then it packs up. The question was how to keep shoppers engaged after they had tasted the product and walked away. The answer was a campaign in two tiers, joined by one site:</p>
+    <ol>
+      <li><strong>At the Rover:</strong> a survey that unlocked a free yoghurt.</li>
+      <li><strong>At the shelf:</strong> a Spend and Win contest that rewarded a real purchase.</li>
+    </ol>
+    <p>Both lived on one branded campaign microsite, with the terms and conditions, a privacy notice and PDPA consent built in, so shoppers never left the brand's world to take part.</p>
+
+    <h2>Tier one: a survey that paid back in yoghurt</h2>
+    <p>Shoppers at each roadshow stop completed a short survey on their own phone to collect a free High Protein yoghurt and a sticker sheet. Those who went further (following the brand on Instagram, posting a photo with the Rover with the campaign hashtag, and tagging friends) earned a bonus entry into the contest.</p>
+    <p>The survey ran from 19 to 30 September 2026. The result: <strong>about 2,600 surveys in 10 days.</strong> That is 2,600 shoppers who tasted the product and gave the brand their answers, ready to be invited into tier two.</p>
+
+    <h2>Tier two: a receipt upload contest at FairPrice</h2>
+    <p>The Spend and Win contest ran from 19 September to 18 October 2026. To enter, shoppers bought two Farmers Union High Protein yoghurt pouches or cups at FairPrice, FairPrice Finest or FairPrice Xtra, then uploaded a photo of the receipt on the microsite. Every valid receipt counted as one entry, so regular buyers had a reason to keep buying.</p>
+    <p>A receipt upload contest only works if the receipts can be trusted. So the entry form did part of the checking before anyone on our side saw an entry:</p>
+    <ul>
+      <li><strong>Outlet search:</strong> entrants picked the store from a list, so every entry named a participating outlet.</li>
+      <li><strong>Date checks:</strong> receipts had to fall inside the contest period.</li>
+      <li><strong>Clear rules:</strong> the terms set out that unreadable, altered, duplicate or previously submitted receipts were void, and that winners might be asked to show the original receipt.</li>
+    </ul>
+
+    <h2>Behind the scenes: checking every entry, every week</h2>
+    <p>Every entry landed in a private review dashboard. Our team opened each receipt in a lightbox, checked it against the rules and approved it with one click, or rejected it with a reason. Entrants received branded emails along the way, and the brand team could export the full list to Excel at any time.</p>
+    <p>Checking entries weekly, rather than in one rush at the end, kept the list clean, so the draw could happen on time.</p>
+
+    <h2>The draw and the winners</h2>
+    <p>When the contest closed, all eligible entries went into a computerised random draw. Five winners were selected, announced on 31 October 2026 and contacted directly to arrange their prizes. The microsite now shows a closing page that thanks everyone who sampled, snapped and shopped, and points visitors to Farmers Union's own site. You can still see it at <a href="https://proteinpowerrover.farmersunion.international/">proteinpowerrover.farmersunion.international</a>.</p>
+
+    <h2>What a contest microsite in Singapore needs to get right</h2>
+    <p>From this campaign and others like it, these are the points we would check before any brand launches a contest:</p>
+    <ol>
+      <li><strong>Use the brand's own domain.</strong> Shoppers trust a web address with the brand's name in it, and the brand keeps the traffic.</li>
+      <li><strong>Build PDPA consent and the terms into the entry form.</strong> Age, residency and who runs the contest should be clear before anyone submits.</li>
+      <li><strong>Write the receipt rules into the form, not only the terms.</strong> Outlet lists and date checks stop most bad entries at the door.</li>
+      <li><strong>Plan who checks entries, and how often.</strong> A dashboard with clear reasons for rejection saves arguments later.</li>
+      <li><strong>Link the online contest to something on the ground.</strong> Here the roadshow fed the survey and the survey fed the contest.</li>
+      <li><strong>Plan the closing page.</strong> A contest site is still visited after it ends, so give it a proper thank you and a next step.</li>
+    </ol>
+
+    <h2>Looking for a contest management company?</h2>
+    <p>We build the campaign microsite, run the mechanics (survey, receipt upload, spend and win, instant win or lucky draw), check every entry, draw the winners and handle prize fulfilment. Brands can take the full service or the microsite alone. See how it works on our <a href="https://fmcg.elitez.asia/pages/contest">online contest management page</a>.</p>
+    <p>Planning a contest or a campaign microsite in Singapore? <a href="https://fmcg.elitez.asia/pages/contact?interest=contest">Tell us about your contest</a> or <a href="https://fmcg.elitez.asia/pages/contact?interest=microsite">brief us on a microsite</a>, and we will come back to you with a plan.</p>
+  </article>
+</div>
+</BaseLayout>
