@@ -24,6 +24,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   .pp-body a:hover { text-decoration: underline; }
   .pp-body strong { color: var(--black); }
   .pp-body img { display: block; width: 100%; height: auto; border-radius: 4px; margin: 0 0 24px; }
+  .pp-body .tc { background: #fff200; color: #000; font-size: 15px; line-height: 1.6; padding: 8px 12px; border-radius: 3px; }
+  .pp-body p.tc { margin-bottom: 14px; }
+  .pp-body li.tc { list-style-position: inside; }
   @media (max-width: 640px) {
     .pp { --pad-x: 22px; }
   }
@@ -38,8 +41,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   </header>
 
   <article class="pp-body">
-    <!-- Photo: screenshot of https://proteinpowerrover.farmersunion.international/ (closing page) not yet in the repo.
-         Add as /assets/farmers-union-closing-page.webp (not supplied), alt: "Closing page of the Farmers Union Protein Power Rover microsite after the contest ended" -->
+    <!-- Preview only: yellow TO CONFIRM lines must be filled or deleted before this page goes public.
+         SGIM booth photos are not on the preview yet (file copy pending). -->
 
     <p>When Farmers Union took its High Protein yoghurt on the road in September 2026, the brand wanted more than free tastings. It wanted every sample to lead somewhere: a short survey, a purchase at FairPrice, and a reason to come back. So we built and ran a contest microsite in Singapore for the Protein Power Rover, a 10-stop sampling roadshow, on the brand's own web address. This is how it worked, and what we would tell any brand planning the same.</p>
 
@@ -69,14 +72,25 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <p>Checking entries weekly, rather than in one rush at the end, kept the list clean, so the draw could happen on time.</p>
 
     <h2>The draw and the winners</h2>
+    <img src="/assets/microsite-fu-desktop.webp" alt="Closing page of the Farmers Union Protein Power Rover microsite after the contest ended" loading="lazy">
     <p>When the contest closed, all eligible entries went into a computerised random draw. Five winners were selected, announced on 31 October 2026 and contacted directly to arrange their prizes. The microsite now shows a closing page that thanks everyone who sampled, snapped and shopped, and points visitors to Farmers Union's own site. You can still see it at <a href="https://proteinpowerrover.farmersunion.international/">proteinpowerrover.farmersunion.international</a>.</p>
+
+    <h2>At the event: a POS system built around the organiser's reports</h2>
+    <p>In December 2026 we ran the Farmers Union booth at the SGIM 2026 race expo at the National Stadium, from 3 to 6 December, serving high protein yoghurt to runners and visitors. This time the booth sold product, and a booth that sells at an event has to account for its sales to the event organiser.</p>
+    <p>So we set up the point of sale (POS) system around the reports the organiser needed, before the first customer arrived:</p>
+    <ul>
+      <li><strong>A sales report every night.</strong> About 20 minutes after the booth closed each day, the system sent a daily report by email on its own, with takings by payment method and units sold by product. <span class="tc">[TO CONFIRM: who received it each night: the brand team, the organiser, our team]</span></li>
+      <li><strong>The organiser's closing pack.</strong> After the event, the system gives the Z report (each day's closing totals) and the PLU report (sales by item) as PDFs, the format the organiser asked for. <span class="tc">[TO CONFIRM: does the organiser ask every selling booth for this pack, and what it is used for]</span></li>
+      <li class="tc">[TO CONFIRM: which POS we ran (our own build or a terminal we set up) and how shoppers paid]</li>
+    </ul>
+    <p class="tc">[TO CONFIRM: one or two lines from Eevann, in his own words, on why the reports were built first]</p>
+    <p class="tc">[TO CONFIRM, Eevann's call whether to publish this line: "Test the report on a real day's sales. On the first night two fields in the report came out wrong; we fixed them during the event and re-sent the corrected reports."]</p>
 
     <h2>What a contest microsite in Singapore needs to get right</h2>
     <p>From this campaign and others like it, these are the points we would check before any brand launches a contest:</p>
     <ol>
       <li><strong>Use the brand's own domain.</strong> Shoppers trust a web address with the brand's name in it, and the brand keeps the traffic.</li>
-      <li><strong>Build PDPA consent and the terms into the entry form.</strong> Age, residency and who runs the contest should be clear before anyone submits.</li>
-      <li><strong>Write the receipt rules into the form, not only the terms.</strong> Outlet lists and date checks stop most bad entries at the door.</li>
+      <li><strong>Build PDPA consent, the terms and the receipt rules into the entry form.</strong> Outlet lists and date checks stop most bad entries at the door.</li>
       <li><strong>Plan who checks entries, and how often.</strong> A dashboard with clear reasons for rejection saves arguments later.</li>
       <li><strong>Link the online contest to something on the ground.</strong> Here the roadshow fed the survey and the survey fed the contest.</li>
       <li><strong>Plan the closing page.</strong> A contest site is still visited after it ends, so give it a proper thank you and a next step.</li>
