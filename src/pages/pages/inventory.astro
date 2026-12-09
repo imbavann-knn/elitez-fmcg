@@ -876,6 +876,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 </section>
 
 <script>
+  function fmtDMY(v) {
+    // 2027-07-01 -> "01 Jul 27" (DD MMM YY) for the enquiry email and the leads sheet.
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
+    if (!m) return v || '';
+    const mon = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2] - 1];
+    return m[3] + ' ' + mon + ' ' + m[1].slice(2);
+  }
+
   // === Central lead sheet (Google Apps Script Web App) ===
   const LEADS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxHmZd45kiKDmZCkzdNNznZUvLRoiYYsHbrnTHKXnkH3nH_PST6fKfvgoRN1TW71PKa/exec';
   function logLead(form, source, extra) {
@@ -931,11 +939,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     btn.textContent = 'Sending…';
     btn.disabled = true;
     const _et = this.querySelector('input[name="enquiryType"]:checked');
-    logLead(this, 'FMCG Website', { interest: 'Equipment rental' + (_et ? ' — ' + _et.value : '') });
+    const fd = new FormData(this);
+    const dates = { start_date: fmtDMY(String(fd.get('start_date') || '')), end_date: fmtDMY(String(fd.get('end_date') || '')) };
+    fd.set('start_date', dates.start_date);
+    fd.set('end_date', dates.end_date);
+    logLead(this, 'FMCG Website', { interest: 'Equipment rental' + (_et ? ' — ' + _et.value : ''), ...dates });
     try {
       const res = await fetch('https://formsubmit.co/ajax/fmcg@elitez.asia', {
         method: 'POST',
-        body: new FormData(this),
+        body: fd,
         headers: { 'Accept': 'application/json' }
       });
       if (res.ok) {
