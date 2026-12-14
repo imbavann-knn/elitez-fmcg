@@ -326,6 +326,27 @@ fbq('track', 'PageView');
 </footer>
 
 <script>
+  // Ad click ID and UTM tags: keep in sessionStorage, fill hidden form fields just before submit
+  (function () {
+    var KEYS = ['gclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term'];
+    try {
+      var q = new URLSearchParams(location.search);
+      KEYS.forEach(function (k) {
+        var v = (q.get(k) || '').trim();
+        if (v) sessionStorage.setItem('elz_' + k, v);
+      });
+    } catch (e) {}
+    document.addEventListener('submit', function (e) {
+      var form = e.target;
+      if (!form || !form.querySelector) return;
+      KEYS.forEach(function (k) {
+        var input = form.querySelector('input[type="hidden"][name="' + k + '"]');
+        if (!input) return;
+        try { input.value = sessionStorage.getItem('elz_' + k) || ''; } catch (err) {}
+      });
+    }, true);
+  })();
+
   const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => {
     navbar.classList.toggle('scrolled', window.scrollY > 20);
